@@ -1,29 +1,53 @@
 .homescreen {
+    box-sizing: border-box;
+    height: 100dvh;
+    padding: 0 3vw 4.8dvh;
+    display: grid;
+    grid-template-rows: 19dvh minmax(0, 1fr);
+    user-select: none;
+}
+
+.homescreen .header,
+.homescreen .header-title {
     display: flex;
-    flex-direction:column;
-    flex: 1;
-    height: 100%;
-    width: 100%;
-    background-color: black;
+    align-items: center;
+}
 
-    .header {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
+.homescreen .header {
+    justify-content: space-between;
+    font-size: 3vw;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
 
-        .header-title {
-            display: flex;
-            justify-content: center;
-            .sound-icon {
-            width: 30px;
-            height: auto;
-        }
-        }
+.homescreen .header-title {
+    gap: 1.3vw;
+    font-size: 4.4vw;
+    letter-spacing: -0.045em;
+}
+
+.sound-icon {
+    width: 5vw;
+}
+
+.navigation-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.8vw;
+}
+
+@media (max-aspect-ratio: 6/5) {
+    .homescreen {
+        grid-template-rows: 14dvh minmax(0, 1fr);
     }
 
+    .homescreen .header { font-size: 5vw; }
+    .homescreen .header-title { font-size: 7vw; }
+    .sound-icon { width: 8vw; }
+
     .navigation-buttons {
-        display: flex;
-        flex-direction: row;
-        gap: 0.5rem;
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(3, minmax(0, 1fr));
+        gap: 2dvh;
     }
 }

@@ -2,7 +2,10 @@ import Clock from '../../components/clock/Clock';
 import ContentButton from '../../components/content-button/ContentButton';
 import './HomeScreen.css';
 
-const SOUND_ICON = "src/assets/sound.svg";
+import soundIcon from '../../assets/sound.svg';
+import youtubeIcon from '../../assets/youtube.svg';
+import musicIcon from '../../assets/music.svg';
+import videosIcon from '../../assets/videos.svg';
 
 const HomeScreen = () => {
     return(
@@ -11,7 +14,8 @@ const HomeScreen = () => {
                 <div className="header-title">
                     <img
                         className="sound-icon"
-                        src={SOUND_ICON}
+                        src={soundIcon}
+                        alt=""
                     />
                     <span>Project David</span>
                 </div>
@@ -21,14 +25,17 @@ const HomeScreen = () => {
                 <ContentButton
                     title="YouTube Music"
                     color="orange"
+                    icon={youtubeIcon}
                 />
                 <ContentButton
                     title="My Music"
                     color="yellow"
+                    icon={musicIcon}
                 />
                 <ContentButton
                     title="My Videos"
                     color="purple"
+                    icon={videosIcon}
                 />
             </div>
         </div>
