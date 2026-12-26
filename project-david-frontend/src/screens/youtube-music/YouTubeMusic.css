@@ -1,0 +1,9 @@
+.page-layout {
+    display: flex;
+    flex-direction: row;
+
+    .navigation-buttons {
+        display: flex;
+        flex-direction: column;
+    }
+}
