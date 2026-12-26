@@ -5,4 +5,25 @@
     height: 100%;
     width: 100%;
     background-color: black;
+
+    .header {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+
+        .header-title {
+            display: flex;
+            justify-content: center;
+            .sound-icon {
+            width: 30px;
+            height: auto;
+        }
+        }
+    }
+
+    .navigation-buttons {
+        display: flex;
+        flex-direction: row;
+        gap: 0.5rem;
+    }
 }

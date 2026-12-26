@@ -1,0 +1,21 @@
+.content-button {
+    display: flex;
+    flex-direction: column;
+    border-radius: 1rem;
+
+    .title {
+        color:black
+    }
+}
+
+.orange {
+    background-color: orange;
+}
+
+.yellow {
+    background-color: yellow;
+}
+
+.purple {
+    background-color: violet;
+}
