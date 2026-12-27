@@ -3,6 +3,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import NavigationIcon from "../../components/navigation-icon/NavigationIcon";
 import Clock from "../../components/clock/Clock";
+import ForYou from "../for-you/ForYou";
+import Playlists from "../playlists/Playlists";
 
 const YouTubeMusic = () => {
     const [selectedTab, setSelectedTab] = useState("For You");
@@ -37,6 +39,13 @@ const YouTubeMusic = () => {
                         selected={selectedTab === "Playlists"}
                         onClick={() => setSelectedTab("Playlists")}/>
                 </div>
+                {
+                    selectedTab == "For You" ?
+                    <ForYou />
+                    : selectedTab == "Playlists"?
+                    <Playlists/>
+                    :null
+                }
             </div>
         </div>
     );
