@@ -1,11 +1,7 @@
-import "NavigationIcon.css"
-
-import { useState } from "react";
+import "./NavigationIcon.css"
  
-const NavigationIcon = ({title}) => {
-    const [selected, setSelected] = useState(false);
-
-    const NAVIGATION_ICON = title == "home"
+const NavigationIcon = ({title, selected, onClick}) => {
+    const NAVIGATION_ICON = title == "Home"
     ? "src/assets/home.svg"
     : title == "For You"
     ? "src/assets/stars.svg"
@@ -13,7 +9,7 @@ const NavigationIcon = ({title}) => {
     ? "src/assets/playlists.svg"
     : null;
 
-    const NAVIGATION_ICON_ACTIVE = title == "home"
+    const NAVIGATION_ICON_ACTIVE = title == "Home"
     ? "src/assets/home-active.svg"
     : title == "For You"
     ? "src/assets/stars-active.svg"
@@ -21,16 +17,17 @@ const NavigationIcon = ({title}) => {
     ? "src/assets/playlists-active.svg"
     : null;
 
-    const toggleSelected = () => {
-        setSelected(!selected);
-    }
-
     return(
-        <button onClick={toggleSelected}>
+        <button
+            className={selected? "button-layout active-background" : "button-layout inactive-background"}
+            onClick={onClick}>
             <img
                 src={selected ? NAVIGATION_ICON_ACTIVE : NAVIGATION_ICON}
             />
-            <span>{title}</span>
+            <span
+            className={selected ? "active-text" : "inactive-text"}>
+                {title}
+            </span>
         </button>
     )
 }

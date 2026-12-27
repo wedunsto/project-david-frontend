@@ -1,0 +1,22 @@
+.button-layout {
+    display: flex;
+    flex-direction: column;
+    border-radius: 1rem;
+    border-width: 0;
+}
+
+.active-background {
+    background-color: orange;
+}
+
+.inactive-background {
+    background-color: black;
+}
+
+.active-text {
+    color: black
+}
+
+.inactive-text {
+    color: white;
+}

@@ -26,16 +26,19 @@ const HomeScreen = () => {
                     title="YouTube Music"
                     color="orange"
                     icon={youtubeIcon}
+                    to="/youtube-music"
                 />
                 <ContentButton
                     title="My Music"
                     color="yellow"
                     icon={musicIcon}
+                    to="/my-music"
                 />
                 <ContentButton
                     title="My Videos"
                     color="purple"
                     icon={videosIcon}
+                    to="/my-video"
                 />
             </div>
         </div>

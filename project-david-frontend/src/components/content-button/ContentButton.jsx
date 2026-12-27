@@ -1,8 +1,14 @@
+import { Link } from 'react-router';
 import './ContentButton.css';
 
-const ContentButton = ({ title, color, icon }) => {
+const ContentButton = ({ title, color, icon, to }) => {
+    
+
     return (
-        <button type="button" className={`content-button ${color}`}>
+        <Link
+            to={to}
+            className={`content-button ${color}`}
+            draggable={false}>
             <img src={icon} alt="" draggable={false} />
             <span className="title">
                 {title}
@@ -10,7 +16,7 @@ const ContentButton = ({ title, color, icon }) => {
                     <path d="M2 12H21M12 3L21 12 12 21" stroke="currentColor" strokeWidth="3" fill="none" />
                 </svg>
             </span>
-        </button>
+        </Link>
     );
 }
 
