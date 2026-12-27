@@ -1,15 +1,11 @@
-import { useState, useEffect } from "react";
-import { getPlaylist } from "../../core/services/youtube-music/youtube-music";
+import { getPlaylist } from '../../core/services/youtube-music/youtube-music';
+import MediaList from '../youtube-music/MediaList';
 
-const SongsList =({playlistId}) => {
-    const [songs, setSongs] = useState([]);
-    const [error, setError] = useState(null);
+async function loadTracks(id) {
+    const playlist = await getPlaylist(id);
+    return playlist.tracks;
+}
 
-    useEffect(() => {
-        getPlaylist(playlistId)
-        .then(setSongs)
-        .catch(setError);
-    }, []);
-
-    if (error) return <p>Couldn't load playlist songs</p>
+export default function SongsList({ playlistId, playback }) {
+    return <MediaList key={playlistId} load={loadTracks} id={playlistId} label="tracks" playback={playback} />;
 }

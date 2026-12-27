@@ -1,22 +1,12 @@
-.button-layout {
+.ytm .music-tab {
     display: flex;
     flex-direction: column;
-    border-radius: 1rem;
-    border-width: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 1.6dvh;
+    border-radius: 2vmin;
+    font-size: min(3.7vw, 7dvh);
 }
 
-.active-background {
-    background-color: orange;
-}
-
-.inactive-background {
-    background-color: black;
-}
-
-.active-text {
-    color: black
-}
-
-.inactive-text {
-    color: white;
-}
+.music-tab img { width: min(7vw, 11dvh); }
+.ytm .music-tab[aria-current] { background: var(--coral); color: #161619; }

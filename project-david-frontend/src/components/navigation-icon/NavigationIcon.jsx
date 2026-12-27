@@ -1,35 +1,21 @@
-import "./NavigationIcon.css"
- 
-const NavigationIcon = ({title, selected, onClick}) => {
-    const NAVIGATION_ICON = title == "Home"
-    ? "src/assets/home.svg"
-    : title == "For You"
-    ? "src/assets/stars.svg"
-    : title == "Playlists"
-    ? "src/assets/playlists.svg"
-    : null;
+import './NavigationIcon.css';
+import home from '../../assets/home.svg';
+import stars from '../../assets/stars.svg';
+import starsActive from '../../assets/stars-active.svg';
+import playlists from '../../assets/playlists.svg';
+import playlistsActive from '../../assets/playlists-active.svg';
 
-    const NAVIGATION_ICON_ACTIVE = title == "Home"
-    ? "src/assets/home-active.svg"
-    : title == "For You"
-    ? "src/assets/stars-active.svg"
-    : title == "Playlists"
-    ? "src/assets/playlists-active.svg"
-    : null;
+const icons = {
+    Home: [home],
+    'For You': [stars, starsActive],
+    Playlists: [playlists, playlistsActive],
+};
 
-    return(
-        <button
-            className={selected? "button-layout active-background" : "button-layout inactive-background"}
-            onClick={onClick}>
-            <img
-                src={selected ? NAVIGATION_ICON_ACTIVE : NAVIGATION_ICON}
-            />
-            <span
-            className={selected ? "active-text" : "inactive-text"}>
-                {title}
-            </span>
+export default function NavigationIcon({ title, selected, onClick }) {
+    return (
+        <button className="music-tab" aria-current={selected ? 'page' : undefined} onClick={onClick}>
+            <img src={icons[title][selected ? 1 : 0]} alt="" />
+            {title}
         </button>
-    )
+    );
 }
-
-export default NavigationIcon;
