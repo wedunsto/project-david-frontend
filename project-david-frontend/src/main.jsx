@@ -6,10 +6,12 @@ import './index.css'
 
 import HomeScreen from "./screens/homescreen/HomeScreen.jsx";
 import YouTubeMusic from "./screens/youtube-music/YouTubeMusic.jsx";
+import MyShows from "./screens/my-shows/my-shows.jsx";
 
 const router = createHashRouter([
   { path: "/", element: <HomeScreen />},
-  { path: "/youtube-music", element: <YouTubeMusic />}
+  { path: "/youtube-music", element: <YouTubeMusic />},
+  { path: "/my-video", element: <MyShows />}
 ]);
 
 createRoot(document.getElementById('root')).render(

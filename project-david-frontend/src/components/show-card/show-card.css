@@ -1,0 +1,9 @@
+.cardStyle {
+    display: flex;
+    flex-direction: column;
+
+    .cardImage {
+        width: 10%;
+        height: 10%;
+    }
+}
