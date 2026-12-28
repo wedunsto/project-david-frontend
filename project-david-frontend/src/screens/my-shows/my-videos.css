@@ -43,3 +43,6 @@
 .videos h1 {overflow-wrap:anywhere}
 .videos header > :last-child {margin-left:auto}
 .videos a {text-decoration:none;overflow-wrap:anywhere}
+/* Hide the page scrollbar on the shows and episodes views; scrolling still works */
+html:has(.videos) { scrollbar-width: none; }
+html:has(.videos)::-webkit-scrollbar { display: none; }
