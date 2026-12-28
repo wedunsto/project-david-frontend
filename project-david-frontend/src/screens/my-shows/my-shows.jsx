@@ -1,14 +1,18 @@
 import {useEffect, useState} from 'react'
 import {Link, useSearchParams} from 'react-router'
-import {getShows, getEpisodes} from '../../core/services/my-videos/my-vidoes'
+import {getShows, getEpisodes, playVideo} from '../../core/services/my-videos/my-vidoes'
 import ShowCard from '../../components/show-card/show-card'
 import Clock from '../../components/clock/Clock'
 import './my-videos.css'
 
-function Episodes({titles, onSelect, selected}) {
+const streamVideo = async (show_name, title) => {
+  const response = await playVideo(`${show_name}/${title}`);
+}
+
+function Episodes({show_name, titles, onSelect, selected}) {
   return <div className="video-list">
     {[...titles].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(title=>
-      <button key={title} onClick={()=>onSelect(title)} aria-pressed={selected===title}>{title}</button>)}
+      <button key={title} onClick={()=>{onSelect(title); streamVideo(show_name, title)}} aria-pressed={selected===title}>{title.split('.')[0]}</button>)}
   </div>
 }
 
@@ -29,7 +33,7 @@ function Library({title}) {
     {data.map(name=><ShowCard key={name} title={name}/>)}
   </div> : <p>No shows found.</p>
   const groups = (data.seasonEpisodes ?? []).flatMap(group=>Object.entries(group))
-  const props = {selected,onSelect}
+  const props = {selected,onSelect,show_name:title}
   return <>
     {data.episodes?.length ? <Episodes titles={data.episodes} {...props}/> : null}
     {groups.map(([season,titles])=><details key={season}>

@@ -16,12 +16,22 @@ const getShows = async () => {
     return shows;
 }
 
-// Returns a list of seasons
+// Play the video given the show and episode / movie name
+const playVideo = async (video_path) => {
+    const response = await fetch(`${VIDEO_URL}/stream`,{
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ video_path })
+    });
 
-// Returns a list of episodes
+    if (!response.ok) {
+        throw new Error(`Failed to play video (${response.status})`);
+    }
+}
 
 export {
-    getShows
+    getShows,
+    playVideo
 }
 
 export async function getEpisodes(title) {
