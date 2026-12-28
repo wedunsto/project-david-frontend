@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import './show-card.css'
 
 // Artwork overrides only. The API determines which cards appear.
 const art = new Map([
@@ -31,7 +32,7 @@ const art = new Map([
 export default function ShowCard({title}) {
   const image = art.get(title)
   return <Link to={'/my-video?show=' + encodeURIComponent(title)}>
-    {image ? <img src={image} alt="" loading="lazy"/> : <div className="video-placeholder" aria-hidden="true">▷</div>}
+    {image ? <img className='card-image' src={image} alt="" loading="lazy"/> : <div className="video-placeholder" aria-hidden="true">▷</div>}
     {title}
   </Link>
 }
