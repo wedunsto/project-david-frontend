@@ -1,0 +1,45 @@
+.videos {
+  height: auto;
+  min-height: 100dvh;
+  font-size: clamp(18px, 2.1vw, 30px);
+}
+.videos header { height: auto; padding: 2.5vw 0; }
+.videos h1 { margin: 0; font-size: clamp(24px, 4.2vw, 60px); }
+.videos time { white-space: nowrap; }
+.videos a { background: transparent; color: inherit; padding: 0; border-radius: 8px; }
+.videos header a { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+.videos header svg { width: clamp(24px, 3.4vw, 48px); }
+.video-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2.2vw 2vw; }
+.video-grid img, .videos .video-placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.24;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: max(8px, 1vw);
+}
+.videos summary, .video-list button {
+  padding: max(14px, 1.6vw) 2vw;
+  margin-bottom: 8px;
+  background: #242428;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.videos details .video-list { margin-left: 3vw; }
+.video-list button { display: flex; gap: 1em; align-items: center; }
+.video-list small { color: #ff9977; font-variant-numeric: tabular-nums; }
+.video-list button[aria-pressed=true] { background: #ffcf57; color: #161619; }
+.video-list button[aria-pressed=true] small { color: inherit; }
+.videos :is(a,summary):is(:focus-visible,:hover) { outline: 3px solid #ff946e; outline-offset: 3px; }
+@media (max-width: 560px) {
+  .videos time { display: none; }
+  .video-grid { grid-template-columns: 1fr; gap: 20px; }
+}
+.videos .video-placeholder {display:grid;place-items:center;background:#302c42;color:#b6a5ff;font-size:3em}
+.videos .video-list button {width:100%;color:inherit;font:inherit;border:0;text-align:left;overflow-wrap:anywhere}
+.videos .video-list button[aria-pressed=true]{color:#161619}
+.videos {box-sizing:border-box;padding:0 3vw 4vh;color:#faf7ef;font-family:Barlow,sans-serif;font-weight:700}
+.videos header {display:flex;align-items:center;gap:1vw}
+.videos h1 {overflow-wrap:anywhere}
+.videos header > :last-child {margin-left:auto}
+.videos a {text-decoration:none;overflow-wrap:anywhere}

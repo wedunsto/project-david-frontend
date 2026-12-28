@@ -1,0 +1,12 @@
+/* Every card is the same size; 16 / 9 matches most of the artwork. */
+.video-grid a .card-image,
+.video-grid a .video-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+/* Show the whole image; the background fills any leftover space. */
+.video-grid a .card-image {
+    object-fit: contain;
+    background: #242428;
+}
