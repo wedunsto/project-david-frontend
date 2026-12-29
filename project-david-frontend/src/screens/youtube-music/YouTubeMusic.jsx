@@ -1,5 +1,5 @@
 import './YouTubeMusic.css';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import sound from '../../assets/sound.svg';
 import NavigationIcon from '../../components/navigation-icon/NavigationIcon';
@@ -7,15 +7,41 @@ import Clock from '../../components/clock/Clock';
 import ForYou from '../for-you/ForYou';
 import Playlists from '../playlists/Playlists';
 import SongsList from '../songs-list/SongsList';
-import { streamSong } from '../../core/services/youtube-music/youtube-music';
+import { getPlayerStatus, streamSong, togglePause } from '../../core/services/youtube-music/youtube-music';
+
+const statusInterval = 2000;
 
 export default function YouTubeMusic() {
     const [tab, setTab] = useState('For You');
     const [collection, setCollection] = useState(null);
     const [pending, setPending] = useState(null);
+    // The one song loaded in the player, as reported by the backend: { videoId, paused }
+    const [current, setCurrent] = useState(null);
     const [failed, setFailed] = useState(false);
+    const changes = useRef(0);
     const navigate = useNavigate();
     const Feed = tab === 'For You' ? ForYou : Playlists;
+
+    // Follow the player, which can change without a click (e.g. when a song ends)
+    useEffect(() => {
+        let active = true;
+        async function refresh() {
+            const before = changes.current;
+            try {
+                const status = await getPlayerStatus();
+                // Drop answers that a click has made out of date
+                if (active && before === changes.current) setCurrent(status);
+            } catch {
+                // Keep the last known state and try again on the next tick
+            }
+        }
+        refresh();
+        const timer = setInterval(refresh, statusInterval);
+        return () => {
+            active = false;
+            clearInterval(timer);
+        };
+    }, []);
 
     function selectTab(name) {
         setTab(name);
@@ -23,20 +49,32 @@ export default function YouTubeMusic() {
         setFailed(false);
     }
 
-    async function play(videoId) {
+    // Starts a new song, or pauses/resumes the one already loaded
+    async function toggle(videoId) {
         if (!videoId || pending) return;
+        changes.current++;
         setPending(videoId);
         setFailed(false);
         try {
-            await streamSong(videoId);
+            if (current?.videoId === videoId) {
+                await togglePause();
+                // The pause worked, so a failed status check is not a playback failure
+                setCurrent(await getPlayerStatus()
+                    .catch(() => ({ videoId, paused: !current.paused })));
+            } else {
+                await streamSong(videoId);
+                setCurrent({ videoId, paused: false });
+            }
         } catch {
             setFailed(true);
         } finally {
+            changes.current++;
             setPending(null);
         }
     }
 
-    const playback = { play, pending };
+    const playing = current && !current.paused ? current.videoId : null;
+    const playback = { toggle, pending, playing };
     return (
         <main className="ytm">
             <nav aria-label="Music navigation">

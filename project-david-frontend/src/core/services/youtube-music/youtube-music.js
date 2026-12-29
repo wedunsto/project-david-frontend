@@ -56,9 +56,34 @@ const streamSong = async (videoId) => {
     return response.json();
 }
 
+// Pauses the current song, or resumes it if it is already paused.
+// The returned status is always "paused"; use getPlayerStatus for the real state
+const togglePause = async () => {
+    const response = await fetch(`${API_URL}/toggle_pause`);
+
+    if (!response.ok) {
+        throw new Error(`Failed to toggle pause (${response.status})`);
+    }
+
+    return response.json();
+}
+
+// Returns what the player is doing: { videoId, paused }. videoId is null when nothing is playing
+const getPlayerStatus = async () => {
+    const response = await fetch(`${API_URL}/player_status`);
+
+    if (!response.ok) {
+        throw new Error(`Failed to load player status (${response.status})`);
+    }
+
+    return response.json();
+}
+
 export {
     getRecommendations,
     getPlaylists,
     getPlaylist,
-    streamSong
+    streamSong,
+    togglePause,
+    getPlayerStatus
 }
