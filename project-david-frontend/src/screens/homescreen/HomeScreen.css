@@ -8,7 +8,8 @@
 }
 
 .homescreen .header,
-.homescreen .header-title {
+.homescreen .header-title,
+.homescreen .header-actions {
     display: flex;
     align-items: center;
 }
@@ -26,6 +27,10 @@
     letter-spacing: -0.045em;
 }
 
+.homescreen .header-actions {
+    gap: 2vw;
+}
+
 .sound-icon {
     width: 5vw;
 }
@@ -41,8 +46,17 @@
         grid-template-rows: 14dvh minmax(0, 1fr);
     }
 
-    .homescreen .header { font-size: 5vw; }
+    /* The buttons and clock don't fit beside the title, so they go below it */
+    .homescreen .header {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        gap: 1dvh;
+        font-size: 5vw;
+    }
+
     .homescreen .header-title { font-size: 7vw; }
+    .homescreen .header-actions > :last-child { margin-left: auto; }
     .sound-icon { width: 8vw; }
 
     .navigation-buttons {

@@ -1,0 +1,33 @@
+.header-button {
+    padding: 0.9vw 1.8vw;
+    border: 0;
+    border-radius: 1.4vw;
+    white-space: nowrap;
+    background: #faf7ef;
+    color: #161619;
+    font: 700 2vw/1.1 'Barlow Condensed', sans-serif;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.header-button.failed,
+.header-button.confirming { background: #ff7466; }
+.header-button:disabled { opacity: 0.6; }
+
+.header-button:active:not(:disabled) {
+    transform: scale(0.96);
+    filter: brightness(0.86);
+}
+
+.header-button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+@media (max-aspect-ratio: 6/5) {
+    .header-button {
+        padding: 2vw 2.4vw;
+        border-radius: 2vw;
+        font-size: 3vw;
+    }
+}
