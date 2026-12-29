@@ -1,5 +1,7 @@
 import Clock from '../../components/clock/Clock';
 import ContentButton from '../../components/content-button/ContentButton';
+import PowerButton from '../../components/power-button/PowerButton';
+import SpeakerButton from '../../components/speaker-button/SpeakerButton';
 import './HomeScreen.css';
 
 import soundIcon from '../../assets/sound.svg';
@@ -19,7 +21,12 @@ const HomeScreen = () => {
                     />
                     <span>Project David</span>
                 </div>
-                <Clock />
+                <div className="header-actions">
+                    <SpeakerButton />
+                    <PowerButton action="reboot" />
+                    <PowerButton action="shutdown" />
+                    <Clock />
+                </div>
             </div>
             <div className="navigation-buttons">
                 <ContentButton
