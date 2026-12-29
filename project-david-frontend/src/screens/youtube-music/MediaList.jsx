@@ -39,8 +39,11 @@ export default function MediaList({ load, id, label, playback, onOpen }) {
     return <>
         {items.slice(0, limit).map((item, index) => {
             const key = [item.videoId || item.audioPlaylistId || item.playlistId, index].join('-');
+            // Only playlists and albums play on to the songs that follow
+            const following = onOpen ? [] : items.slice(index + 1);
             return item.videoId || !onOpen
-                ? <Song key={key} item={item} playback={playback} />
+                ? <Song key={key} item={item} playback={playback}
+                    onToggle={() => playback.toggle(item.videoId, following)} />
                 : <Playlist key={key} item={item} onOpen={onOpen} />;
         })}
         {limit < items.length && <button ref={more} className="retry"

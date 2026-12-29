@@ -2,12 +2,13 @@ import './YouTubeMusic.css';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import sound from '../../assets/sound.svg';
+import nextIcon from '../../assets/next.svg';
 import NavigationIcon from '../../components/navigation-icon/NavigationIcon';
 import Clock from '../../components/clock/Clock';
 import ForYou from '../for-you/ForYou';
 import Playlists from '../playlists/Playlists';
 import SongsList from '../songs-list/SongsList';
-import { getPlayerStatus, streamSong, togglePause } from '../../core/services/youtube-music/youtube-music';
+import { getPlayerStatus, nextSong, playSongs, streamSong, togglePause } from '../../core/services/youtube-music/youtube-music';
 
 const statusInterval = 2000;
 
@@ -15,7 +16,7 @@ export default function YouTubeMusic() {
     const [tab, setTab] = useState('For You');
     const [collection, setCollection] = useState(null);
     const [pending, setPending] = useState(null);
-    // The one song loaded in the player, as reported by the backend: { videoId, paused }
+    // The one song loaded in the player, as reported by the backend: { videoId, paused, hasNext }
     const [current, setCurrent] = useState(null);
     const [failed, setFailed] = useState(false);
     const changes = useRef(0);
@@ -49,28 +50,44 @@ export default function YouTubeMusic() {
         setFailed(false);
     }
 
-    // Starts a new song, or pauses/resumes the one already loaded
-    async function toggle(videoId) {
-        if (!videoId || pending) return;
+    // Runs one player command at a time. The command returns the new current song
+    async function control(label, command) {
+        if (pending) return;
         changes.current++;
-        setPending(videoId);
+        setPending(label);
         setFailed(false);
         try {
-            if (current?.videoId === videoId) {
-                await togglePause();
-                // The pause worked, so a failed status check is not a playback failure
-                setCurrent(await getPlayerStatus()
-                    .catch(() => ({ videoId, paused: !current.paused })));
-            } else {
-                await streamSong(videoId);
-                setCurrent({ videoId, paused: false });
-            }
+            setCurrent(await command());
         } catch {
             setFailed(true);
         } finally {
             changes.current++;
             setPending(null);
         }
+    }
+
+    // Pauses/resumes the song already loaded, or starts a new one and then the songs following it
+    function toggle(videoId, following) {
+        if (!videoId) return;
+        control(videoId, async () => {
+            if (current?.videoId === videoId) {
+                await togglePause();
+                // The pause worked, so a failed status check is not a playback failure
+                return getPlayerStatus().catch(() => ({ ...current, paused: !current.paused }));
+            }
+            // Songs removed from YouTube have no videoId
+            const queue = [videoId, ...following.map(song => song.videoId).filter(Boolean)];
+            if (queue.length > 1) await playSongs(queue);
+            else await streamSong(videoId);
+            return { videoId, paused: false, hasNext: queue.length > 1 };
+        });
+    }
+
+    function next() {
+        control('next', async () => {
+            await nextSong();
+            return getPlayerStatus().catch(() => current);
+        });
     }
 
     const playing = current && !current.paused ? current.videoId : null;
@@ -89,6 +106,8 @@ export default function YouTubeMusic() {
                     ? <button aria-label="Back" onClick={() => selectTab(tab)}>←</button>
                     : <img src={sound} alt="" />}
                 <h1>{collection?.title || (tab === 'For You' ? 'YouTube Music' : 'My Playlists')}</h1>
+                {current?.hasNext && <button className="next" aria-label="Next song" disabled={!!pending}
+                    onClick={next}><img src={nextIcon} alt="" /></button>}
                 <Clock />
             </header>
             {/* Retain the feed and its scroll position while browsing tracks. */}
