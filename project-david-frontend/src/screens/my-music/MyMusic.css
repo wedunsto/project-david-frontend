@@ -1,0 +1,89 @@
+.my-music {
+    --gold: #ffcf43;
+    --divider: max(1px, .21vw) solid #858483;
+    background: #121214;
+    color: #fffaf0;
+    display: grid;
+    height: 100dvh;
+    grid-template-rows: max(56px, 16.25dvh) minmax(0, 1fr);
+    padding-inline: 2.5vw;
+    font: 700 min(7vw, 11.6dvh)/1 'Barlow Condensed', sans-serif;
+    user-select: none;
+}
+
+.my-music header {
+    display: flex;
+    align-items: center;
+    gap: 2.3vw;
+    border-bottom: var(--divider);
+}
+
+.my-music header a {
+    display: grid;
+    align-items: center;
+    padding: 0 2.8vw 0 .5vw;
+    margin-right: .8vw;
+    height: 72%;
+    border-right: var(--divider);
+}
+
+.my-music header img { display: block; width: min(6.5vw, 11dvh); }
+.my-music header svg { width: min(6.1vw, 10dvh); color: var(--gold); }
+.my-music h1 { font-size: 1em; margin: 0 auto 0 0; }
+.my-music header span { font-size: .71em; white-space: nowrap; }
+
+.my-music section {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+
+.my-music .media-row {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 11vw minmax(0, 1fr) max(44px, min(9.8vw, 16.2dvh));
+    height: 33.333333%;
+    min-height: 72px;
+    box-sizing: border-box;
+    padding-right: .4vw;
+}
+
+.my-music .media-row:not(:last-child) { border-bottom: var(--divider); }
+.my-music .track-number { color: var(--gold); font-size: .95em; padding-left: .5vw; }
+.my-music .metadata { min-width: 0; padding-right: 2vw; }
+.my-music .metadata > * {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.my-music small { color: #ccc8c1; font-size: .72em; margin-top: 1dvh; }
+.my-music button {
+    background: none;
+    color: inherit;
+    font: inherit;
+    border: 0;
+    padding: 0;
+    touch-action: manipulation;
+}
+
+.my-music button:active { opacity: .7; }
+.my-music .play img { display: block; width: 100%; }
+.my-music button img { filter: sepia(1) saturate(3.5) brightness(1.14); }
+.my-music .message {
+    background: var(--gold);
+    color: #121214;
+    padding: .4em;
+    border-radius: .2em;
+    font-size: .65em;
+}
+
+.my-music .error { position: fixed; bottom: 3dvh; left: 3vw; }
+
+@media (orientation: portrait) {
+    .my-music { grid-template-rows: max(56px, 10dvh) minmax(0, 1fr); }
+    .my-music .media-row { height: 16.6667%; }
+    .my-music header a, .my-music header button { min-width: 44px; }
+    .my-music header img { width: 9vw; }
+}
